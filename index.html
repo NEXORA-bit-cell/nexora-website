@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Free Fire Top Up</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:white;
+}
+header{
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#101a2c;
+ border-bottom:1px solid #233b60;
+}
+.logo{font-size:27px;font-weight:bold;color:#39aaff}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{text-align:center;padding:55px 18px 35px}
+.hero h1{font-size:36px;margin:10px;color:#48b6ff}
+.hero p{color:#b8c5d8}
+.btn{
+ display:inline-block;
+ background:#168cff;
+ color:white;
+ padding:14px 25px;
+ border-radius:9px;
+ text-decoration:none;
+ font-weight:bold;
+}
+section{padding:25px 18px}
+h2{text-align:center;color:#48b6ff}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ max-width:600px;
+ margin:auto;
+}
+.product{
+ background:#14233b;
+ border:1px solid #29476e;
+ border-radius:13px;
+ padding:20px 10px;
+ text-align:center;
+}
+.product h3{font-size:19px}
+.price{color:#42b4ff;font-size:20px;font-weight:bold}
+.product button{
+ background:#168cff;
+ border:0;
+ border-radius:7px;
+ padding:11px;
+ color:white;
+ font-weight:bold;
+ width:100%;
+}
+.form{
+ max-width:450px;
+ margin:auto;
+ background:#14233b;
+ padding:20px;
+ border-radius:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border:1px solid #456080;
+ border-radius:7px;
+ background:#091426;
+ color:white;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#101a2c;
+ color:#aab8ca;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NEXORA</div>
+ <nav>
+  <a href="#home">Accueil</a>
+  <a href="#diamants">Diamants</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>BIENVENUE CHEZ NEXORA</h1>
+ <p>Votre boutique de Diamonds Free Fire.</p>
+ <a class="btn" href="#diamants">ACHETER MAINTENANT</a>
+</div>
+
+<section id="diamants">
+<h2>NOS PACKS DIAMANTS 💎</h2>
+<div class="products">
+
+<div class="product">
+<h3>110 💎</h3>
+<p class="price">140 GDS</p>
+<button onclick="choose('110 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>341 💎</h3>
+<p class="price">445 GDS</p>
+<button onclick="choose('341 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>500 💎</h3>
+<p class="price">730 GDS</p>
+<button onclick="choose('500 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>1,000 💎</h3>
+<p class="price">1,500 GDS</p>
+<button onclick="choose('1000 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>2,000 💎</h3>
+<p class="price">2,750 GDS</p>
+<button onclick="choose('2000 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>5,000 💎</h3>
+<p class="price">5,250 GDS</p>
+<button onclick="choose('5000 Diamonds')">Choisir</button>
+</div>
+
+<div class="product">
+<h3>10,000 💎</h3>
+<p class="price">9,500 GDS</p>
+<button onclick="choose('10000 Diamonds')">Choisir</button>
+</div>
+
+</div>
+</section>
+
+<section id="commande">
+<h2>VOTRE COMMANDE</h2>
+<div class="form">
+<input id="uid" placeholder="Votre UID Free Fire">
+<input id="pack" placeholder="Pack choisi" readonly>
+<button class="btn" onclick="sendOrder()">Continuer</button>
+<p id="message"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NEXORA</p>
+<p>Votre boutique Free Fire</p>
+</footer>
+
+<script>
+function choose(pack){
+ document.getElementById('pack').value=pack;
+ document.getElementById('commande').scrollIntoView();
+}
+function sendOrder(){
+ let uid=document.getElementById('uid').value;
+ let pack=document.getElementById('pack').value;
+ if(!uid || !pack){
+  document.getElementById('message').innerText="Veuillez remplir les informations.";
+  return;
+ }
+ document.getElementById('message').innerText=
+ "Commande sélectionnée : "+pack+" | UID : "+uid+". Contactez notre service client pour finaliser.";
+}
+</script>
+
+</body>
+</html>
