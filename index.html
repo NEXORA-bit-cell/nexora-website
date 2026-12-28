@@ -297,6 +297,29 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("NEXORA konekte ak Supabase!");
 </script>
+<section id="nexora-google-login" style="background:#111;color:white;padding:20px;text-align:center;border-radius:12px;margin:20px;">
+  <h2>KONT NEXORA</h2>
+  <p>Konekte ak kont Google ou pou antre sou NEXORA.</p>
+
+  <button onclick="nexoraGoogle()" style="background:#fff;color:#111;padding:14px 20px;border:0;border-radius:8px;font-weight:bold;">
+    Continuer avec Google
+  </button>
+</section>
+
+<script>
+async function nexoraGoogle() {
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: 'https://nexora-bit-cell.github.io/nexora-website/'
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+  }
+}
+</script>
 
 </body>
 </html>
