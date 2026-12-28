@@ -284,6 +284,19 @@ function sendOrder(){
  ". Contactez NEXORA sur WhatsApp pour finaliser.";
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://nexora-bit-cell.github.io/nexora-website/";
+const SUPABASE_KEY ="nexora_website"
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("NEXORA konekte ak Supabase!");
+</script>
 
 </body>
 </html>
