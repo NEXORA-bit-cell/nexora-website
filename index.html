@@ -350,11 +350,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     updateAccess(session);
   });
 });
-
 async function nexoraLogout() {
-  await supabaseClient.auth.signOut();
-  location.reload();
-}{
   await supabaseClient.auth.signOut();
   location.reload();
 }
