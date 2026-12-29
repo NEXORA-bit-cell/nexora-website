@@ -171,7 +171,7 @@ footer{
  <a class="btn" href="#diamants">ACHETER MAINTENANT</a>
 </div>
 
-<section id="diamants">
+<section id="diamants" class="nexora-protected">
 <h2>NOS PACKS DIAMANTS 💎</h2>
 
 <div class="form">
@@ -233,7 +233,7 @@ footer{
 </div>
 </section>
 
-<section id="commande">
+<section id="commande" class="nexora-protected">
 <h2>VOTRE COMMANDE</h2>
 
 <div class="form">
@@ -321,36 +321,40 @@ async function nexoraGoogle() {
 }
 </script>
 <script>
+document.querySelectorAll(".nexora-protected").forEach(section => {
+  section.style.display = "none";
+});
+
 document.addEventListener("DOMContentLoaded", async () => {
   const login = document.getElementById("nexora-google-login");
 
-  if (!login) {
-    console.error("Bouton koneksyon NEXORA pa jwenn.");
-    return;
-  }
+  async function updateAccess(session) {
+    document.querySelectorAll(".nexora-protected").forEach(section => {
+      section.style.display = session ? "" : "none";
+    });
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-
-  if (session) {
-    login.innerHTML = `
-      <h2>BYENVINI SOU NEXORA</h2>
-      <p>${session.user.email}</p>
-      <button onclick="nexoraLogout()">Dekonekte</button>
-    `;
-  }
-
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    if (session) {
+    if (session && login) {
       login.innerHTML = `
         <h2>BYENVINI SOU NEXORA</h2>
         <p>${session.user.email}</p>
         <button onclick="nexoraLogout()">Dekonekte</button>
       `;
     }
+  }
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  await updateAccess(session);
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    updateAccess(session);
   });
 });
 
 async function nexoraLogout() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}{
   await supabaseClient.auth.signOut();
   location.reload();
 }
