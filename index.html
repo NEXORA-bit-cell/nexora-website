@@ -320,6 +320,40 @@ async function nexoraGoogle() {
   }
 }
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const login = document.getElementById("nexora-google-login");
 
+  if (!login) {
+    console.error("Bouton koneksyon NEXORA pa jwenn.");
+    return;
+  }
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (session) {
+    login.innerHTML = `
+      <h2>BYENVINI SOU NEXORA</h2>
+      <p>${session.user.email}</p>
+      <button onclick="nexoraLogout()">Dekonekte</button>
+    `;
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session) {
+      login.innerHTML = `
+        <h2>BYENVINI SOU NEXORA</h2>
+        <p>${session.user.email}</p>
+        <button onclick="nexoraLogout()">Dekonekte</button>
+      `;
+    }
+  });
+});
+
+async function nexoraLogout() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+</script>
 </body>
 </html>
