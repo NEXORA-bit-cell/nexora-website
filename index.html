@@ -218,9 +218,9 @@ footer{
 
   <h3 style="margin-top:35px;">Historique des transactions</h3>
 
-  <div id="wallet-history">
-    <p>Aucune transaction pour le moment.</p>
-  </div>
+ <div id="wallet-history">
+  <p>Chargement de vos demandes...</p>
+ </div>
 
 </section>
 
@@ -421,6 +421,7 @@ function openNexoraPage(page) {
 
     wallet.style.display = "block";
     window.scrollTo(0, 0);
+loadWalletHistory();
   }
 }
 
@@ -552,6 +553,62 @@ function closeDepositPage() {
   document.getElementById("deposit-page").style.display = "none";
   document.getElementById("wallet-page").style.display = "block";
   window.scrollTo(0, 0);
+}
+async function loadWalletHistory() {
+  const history = document.getElementById("wallet-history");
+
+  history.textContent = "Chargement...";
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    history.textContent = "Veuillez vous connecter.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("transactions")
+    .select("amount, transaction_id, status, created_at, payment_method")
+    .eq("user_id", user.id)
+    .eq("type", "deposit")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    history.textContent = "Impossible de charger les demandes.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    history.textContent = "Aucune transaction pour le moment.";
+    return;
+  }
+
+  history.innerHTML = "";
+
+  data.forEach(item => {
+    const date = new Date(item.created_at).toLocaleString("fr-FR");
+
+    const statusText = {
+      pending: "🟡 En attente",
+      accepted: "🟢 Dépôt validé",
+      rejected: "🔴 Dépôt refusé"
+    };
+
+    const card = document.createElement("div");
+    card.style.cssText = "background:#222;padding:18px;margin:15px 0;border-radius:12px;border:1px solid #ffd600;";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "UID : " + item.transaction_id +
+      "\nStatut : " + (statusText[item.status] || item.status) +
+      "\nMontant : " + (item.status === "accepted" ? item.amount + " GDS" : "En attente") +
+      "\nDate : " + date +
+      "\nMéthode : " + item.payment_method;
+
+    details.style.whiteSpace = "pre-line";
+    card.appendChild(details);
+    history.appendChild(card);
+  });
 }
 
 </script>
