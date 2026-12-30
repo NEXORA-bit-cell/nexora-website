@@ -511,10 +511,7 @@ if (!/^[0-9]{14}$/.test(reference)) {
   return;
 }
 
-      if (amount <= 0 || !reference) {
-        message.textContent = "Vérifiez les informations.";
-        return;
-      }
+    
 
       const { data: { user }, error: authError } =
         await supabaseClient.auth.getUser();
