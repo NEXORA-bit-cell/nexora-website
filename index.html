@@ -413,7 +413,175 @@ async function nexoraLogout() {
 }
 </script>
 <script>
-function openNexoraPage(page) {
+async function checkNexoraAdmin() {
+  const button = document.getElementById("admin-menu-button");
+
+  if (!button) return;
+
+  button.style.display = "none";
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient.rpc("is_nexora_admin");
+
+  if (!error && data === true) {
+    button.style.display = "block";
+  }
+}
+
+checkNexoraAdmin();
+
+supabaseClient.auth.onAuthStateChange(() => {
+  checkNexoraAdmin();
+});
+async function openAdminPage() {
+  const { data, error } = await supabaseClient.rpc("is_nexora_admin");
+
+  if (error || data !== true) {
+    alert("Accès administrateur refusé.");
+    return;
+  }
+
+  document.querySelectorAll("body > *").forEach(element => {
+    if (
+      element.id !== "admin-page" &&
+      element.tagName !== "SCRIPT"
+    ) {
+      element.style.display = "none";
+    }
+  });
+
+  document.getElementById("admin-page").style.display = "block";
+  window.scrollTo(0, 0);
+
+  loadAdminDeposits();
+}
+
+function closeAdminPage() {
+  document.getElementById("admin-page").style.display = "none";
+
+  document.querySelectorAll("body > *").forEach(element => {
+    if (element.id !== "admin-page") {
+      element.style.display = "";
+    }
+  });
+
+  window.scrollTo(0, 0);
+}
+async function loadAdminDeposits() {
+  const container = document.getElementById("admin-deposits");
+  const message = document.getElementById("admin-message");
+
+  message.textContent = "Chargement des demandes...";
+  container.innerHTML = "";
+
+  const { data, error } =
+    await supabaseClient.rpc("get_nexora_deposits");
+
+  if (error) {
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    message.textContent = "Aucune demande pour le moment.";
+    return;
+  }
+
+  message.textContent = "Demandes de dépôt : " + data.length;
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "background:#222;padding:22px;margin:22px 0;border:1px solid #ffd600;border-radius:14px;color:white;font-size:16px;line-height:1.9;";
+
+    const info = document.createElement("div");
+
+    info.textContent =
+      "Client : " + (item.customer_email || "Inconnu") +
+      "\nUID Transaction : " + item.transaction_uid +
+      "\nMontant : " + item.amount + " GDS" +
+      "\nMoyen : " + item.payment_method +
+      "\nStatut : " + item.status +
+      "\nDate : " + (item.deposit_date
+        ? new Date(item.deposit_date).toLocaleString("fr-FR")
+        : "Indisponible");
+
+    info.style.whiteSpace = "pre-line";
+    card.appendChild(info);
+
+    if (item.status === "pending") {
+      const accept = document.createElement("button");
+
+      accept.textContent = "✅ Accepter";
+      accept.style.cssText =
+        "background:#ffd600;color:black;padding:13px;border:0;border-radius:8px;font-weight:bold;margin:12px 8px 0 0;";
+
+      accept.onclick = async () => {
+        const amount = prompt("Entrez le montant réellement reçu en GDS :");
+
+        if (amount === null) return;
+
+        const value = Number(amount);
+
+        if (!Number.isFinite(value) || value <= 0) {
+          alert("Montant invalide.");
+          return;
+        }
+
+        const { error } = await supabaseClient.rpc(
+          "validate_nexora_deposit",
+          {
+            p_transaction_id: item.deposit_id,
+            p_amount: value
+          }
+        );
+
+        if (error) {
+          alert("Erreur : " + error.message);
+          return;
+        }
+
+        alert("Dépôt validé et portefeuille crédité !");
+        loadAdminDeposits();
+      };
+
+      const reject = document.createElement("button");
+
+      reject.textContent = "❌ Refuser";
+      reject.style.cssText =
+        "background:#b00020;color:white;padding:13px;border:0;border-radius:8px;font-weight:bold;margin-top:12px;";
+
+      reject.onclick = async () => {
+        if (!confirm("Voulez-vous vraiment refuser ce dépôt ?")) return;
+
+        const { error } = await supabaseClient.rpc(
+          "reject_nexora_deposit",
+          {
+            p_transaction_id: item.deposit_id
+          }
+        );
+
+        if (error) {
+          alert("Erreur : " + error.message);
+          return;
+        }
+
+        alert("Dépôt refusé.");
+        loadAdminDeposits();
+      };
+
+      card.appendChild(accept);
+      card.appendChild(reject);
+    }
+
+    container.appendChild(card);
+  });
+}
+ function openNexoraPage(page) {
   const wallet = document.getElementById("wallet-page");
 
   if (page === "wallet") {
