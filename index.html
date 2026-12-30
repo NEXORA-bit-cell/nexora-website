@@ -435,9 +435,116 @@ function closeNexoraPage() {
 
   window.scrollTo(0, 0);
 }
+
 function openDepositPage() {
-  alert("Paj depo NEXORA ap prepare.");
+  document.getElementById("wallet-page").style.display = "none";
+
+  let page = document.getElementById("deposit-page");
+
+  if (!page) {
+    page = document.createElement("section");
+    page.id = "deposit-page";
+
+    page.style.cssText = `
+      display:block;
+      background:#111;
+      color:white;
+      padding:25px;
+      min-height:100vh;
+    `;
+
+    page.innerHTML = `
+      <button onclick="closeDepositPage()"
+        style="background:#ffd600;color:black;padding:10px 18px;border:0;border-radius:8px;font-weight:bold;">
+        ← Retour
+      </button>
+
+      <h2 style="color:#ffd600;text-align:center;margin-top:30px;">
+        💰 DÉPOSER DE L'ARGENT
+      </h2>
+
+      <div style="background:#222;padding:20px;border:1px solid #ffd600;border-radius:12px;margin-top:25px;">
+        <h3>PAIEMENT NATCASH</h3>
+        <p>Envoyez votre paiement au numéro :</p>
+        <h2 style="color:#ffd600;">56455282</h2>
+        <p>Après le paiement, entrez les informations ci-dessous.</p>
+      </div>
+
+      <form id="deposit-form" style="margin-top:25px;">
+        <label>Montant à déposer (GDS)</label>
+        <input id="deposit-amount" type="number" min="1" required
+          placeholder="Exemple : 500"
+          style="width:100%;padding:14px;margin:10px 0 20px;">
+
+        <label>Référence de transaction NatCash</label>
+        <input id="deposit-reference" type="text" required
+          placeholder="Entrez la référence"
+          style="width:100%;padding:14px;margin:10px 0 20px;">
+
+        <button type="submit"
+          style="width:100%;background:#ffd600;color:black;padding:16px;border:0;border-radius:10px;font-weight:bold;font-size:17px;">
+          ENVOYER MA DEMANDE
+        </button>
+      </form>
+
+      <p id="deposit-message" style="margin-top:20px;"></p>
+    `;
+
+    document.body.appendChild(page);
+
+    document.getElementById("deposit-form").onsubmit = async function(event) {
+      event.preventDefault();
+
+      const amount = Number(document.getElementById("deposit-amount").value);
+      const reference = document.getElementById("deposit-reference").value.trim();
+      const message = document.getElementById("deposit-message");
+
+      if (amount <= 0 || !reference) {
+        message.textContent = "Vérifiez les informations.";
+        return;
+      }
+
+      const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+      if (authError || !user) {
+        message.textContent = "Veuillez vous connecter.";
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("transactions")
+        .insert({
+          user_id: user.id,
+          type: "deposit",
+          amount: amount,
+          payment_method: "NatCash",
+          transaction_id: reference,
+          status: "pending"
+        });
+
+      if (error) {
+        message.textContent = "Erreur : " + error.message;
+        return;
+      }
+
+      message.textContent =
+        "Votre demande est envoyée. Elle attend la vérification du paiement.";
+
+      document.getElementById("deposit-form").reset();
+    };
+  }
+
+  page.style.display = "block";
+  window.scrollTo(0, 0);
 }
+
+function closeDepositPage() {
+  document.getElementById("deposit-page").style.display = "none";
+  document.getElementById("wallet-page").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
 </script>
 </body>
 </html>
