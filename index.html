@@ -559,9 +559,10 @@ async function loadWalletHistory() {
 
   history.textContent = "Chargement...";
 
-  const { data: { user } } = await supabaseClient.auth.getUser();
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
 
-  if (!user) {
+  if (authError || !user) {
     history.textContent = "Veuillez vous connecter.";
     return;
   }
@@ -574,19 +575,21 @@ async function loadWalletHistory() {
     .order("created_at", { ascending: false });
 
   if (error) {
-   history.textContent = "Erreur : " + error.message;
+    history.textContent = "Erreur : " + error.message;
+    return;
   }
 
   if (!data || data.length === 0) {
-  history.textContent = "Aucune transaction. Kont: " + user.id;
-  return;
-  }
+    history.textContent = "Aucune transaction pour le moment.";
+    return;
   }
 
   history.innerHTML = "";
 
   data.forEach(item => {
-    const date = new Date(item.created_at).toLocaleString("fr-FR");
+    const date = item.created_at
+      ? new Date(item.created_at).toLocaleString("fr-FR")
+      : "Date indisponible";
 
     const statusText = {
       pending: "🟡 En attente",
@@ -595,17 +598,23 @@ async function loadWalletHistory() {
     };
 
     const card = document.createElement("div");
-    card.style.cssText = "background:#222;padding:18px;margin:15px 0;border-radius:12px;border:1px solid #ffd600;";
+
+    card.style.cssText =
+      "background:#222;padding:18px;margin:15px 0;border-radius:12px;border:1px solid #ffd600;";
 
     const details = document.createElement("p");
+
     details.textContent =
       "UID : " + item.transaction_id +
       "\nStatut : " + (statusText[item.status] || item.status) +
-      "\nMontant : " + (item.status === "accepted" ? item.amount + " GDS" : "En attente") +
+      "\nMontant : " + (item.status === "accepted"
+        ? item.amount + " GDS"
+        : "En attente") +
       "\nDate : " + date +
       "\nMéthode : " + item.payment_method;
 
     details.style.whiteSpace = "pre-line";
+
     card.appendChild(details);
     history.appendChild(card);
   });
