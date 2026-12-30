@@ -529,7 +529,7 @@ if (!/^[0-9]{14}$/.test(reference)) {
         .insert({
           user_id: user.id,
           type: "deposit",
-          amount: amount,
+         amount: 0,
           payment_method: "NatCash",
           transaction_id: reference,
           status: "pending"
