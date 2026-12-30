@@ -329,17 +329,28 @@ document.addEventListener("DOMContentLoaded", async () => {
   const login = document.getElementById("nexora-google-login");
 
   async function updateAccess(session) {
-    document.querySelectorAll(".nexora-protected").forEach(section => {
-      section.style.display = session ? "" : "none";
-    });
+  document.querySelectorAll(".nexora-protected").forEach(section => {
+    section.style.display = session ? "" : "none";
+  });
 
-    if (session && login) {
-      login.innerHTML = `
-        <h2>BYENVINI SOU NEXORA</h2>
-        <p>${session.user.email}</p>
-        <button onclick="nexoraLogout()">Dekonekte</button>
-      `;
-    }
+  if (session && login) {
+    const { data: wallet } = await supabaseClient
+      .from("wallets")
+      .select("balance, currency")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    const balance = wallet ? wallet.balance : 0;
+    const currency = wallet ? wallet.currency : "GDS";
+
+    login.innerHTML = `
+      <h2>BIENVENUE SUR NEXORA</h2>
+      <p>${session.user.email}</p>
+      <h3>MON PORTEFEUILLE</h3>
+      <p>Solde : ${balance} ${currency}</p>
+      <button onclick="nexoraLogout()">Dekonekte</button>
+    `;
+  }
   }
 
   const { data: { session } } = await supabaseClient.auth.getSession();
