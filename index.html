@@ -183,7 +183,44 @@ footer{
  <h1>BIENVENUE CHEZ NEXORA</h1>
  <p>Votre boutique de Diamonds Free Fire.</p>
  <a class="btn" href="#diamants">ACHETER MAINTENANT</a>
-</div>
+</div><!-- PAGE PORTEFEUILLE NEXORA -->
+<section id="wallet-page" style="display:none; background:#111; color:white; padding:25px; min-height:100vh;">
+
+  <button onclick="closeNexoraPage()" style="background:#ffd600; color:black; padding:10px 18px; border:0; border-radius:8px; font-weight:bold;">
+    ← Retour
+  </button>
+
+  <h2 style="color:#ffd600; text-align:center; margin-top:30px;">
+    💰 MON PORTEFEUILLE
+  </h2>
+
+  <div style="background:#222; border:1px solid #ffd600; border-radius:15px; padding:25px; text-align:center; margin-top:25px;">
+
+    <p>VOTRE SOLDE</p>
+
+    <h1 id="wallet-balance" style="color:#ffd600; font-size:35px;">
+      0 GDS
+    </h1>
+
+    <p>Solde disponible</p>
+
+  </div>
+
+  <button onclick="openDepositPage()" style="width:100%; background:#ffd600; color:black; padding:16px; border:0; border-radius:10px; font-size:17px; font-weight:bold; margin-top:25px;">
+    + Déposer de l'argent
+  </button>
+
+  <button onclick="closeNexoraPage(); document.getElementById('diamants').scrollIntoView();" style="width:100%; background:#222; color:#ffd600; padding:16px; border:1px solid #ffd600; border-radius:10px; font-size:17px; font-weight:bold; margin-top:15px;">
+    Acheter maintenant 💎
+  </button>
+
+  <h3 style="margin-top:35px;">Historique des transactions</h3>
+
+  <div id="wallet-history">
+    <p>Aucune transaction pour le moment.</p>
+  </div>
+
+</section>
 
 <section id="diamants" class="nexora-protected">
 <h2>NOS PACKS DIAMANTS 💎</h2>
