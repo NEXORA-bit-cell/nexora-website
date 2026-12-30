@@ -503,9 +503,13 @@ function openDepositPage() {
     document.getElementById("deposit-form").onsubmit = async function(event) {
       event.preventDefault();
 
-      const amount = Number(document.getElementById("deposit-amount").value);
       const reference = document.getElementById("deposit-reference").value.trim();
-      const message = document.getElementById("deposit-message");
+const message = document.getElementById("deposit-message");
+
+if (!/^[0-9]{14}$/.test(reference)) {
+  message.textContent = "UID invalide. Entrez exactement 14 chiffres.";
+  return;
+}
 
       if (amount <= 0 || !reference) {
         message.textContent = "Vérifiez les informations.";
