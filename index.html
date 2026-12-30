@@ -348,20 +348,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   if (session && login) {
-    const { data: wallet } = await supabaseClient
-      .from("wallets")
-      .select("balance, currency")
-      .eq("user_id", session.user.id)
-      .maybeSingle();
-
-    const balance = wallet ? wallet.balance : 0;
-    const currency = wallet ? wallet.currency : "GDS";
-
     login.innerHTML = `
       <h2>BIENVENUE SUR NEXORA</h2>
       <p>${session.user.email}</p>
-      <h3>MON PORTEFEUILLE</h3>
-      <p>Solde : ${balance} ${currency}</p>
       <button onclick="nexoraLogout()">Dekonekte</button>
     `;
   }
