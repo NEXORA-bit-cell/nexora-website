@@ -454,41 +454,49 @@ function openDepositPage() {
     `;
 
     page.innerHTML = `
-      <button onclick="closeDepositPage()"
-        style="background:#ffd600;color:black;padding:10px 18px;border:0;border-radius:8px;font-weight:bold;">
-        ← Retour
-      </button>
+  <button onclick="closeDepositPage()"
+    style="background:#ffd600;color:black;padding:12px 20px;border:0;border-radius:8px;font-weight:bold;">
+    ← RETOUR
+  </button>
 
-      <h2 style="color:#ffd600;text-align:center;margin-top:30px;">
-        💰 DÉPOSER DE L'ARGENT
-      </h2>
+  <h2 style="color:#ffd600;text-align:center;margin:35px 0;">
+    💰 DÉPÔT NATCASH
+  </h2>
 
-      <div style="background:#222;padding:20px;border:1px solid #ffd600;border-radius:12px;margin-top:25px;">
-        <h3>PAIEMENT NATCASH</h3>
-        <p>Envoyez votre paiement au numéro :</p>
-        <h2 style="color:#ffd600;">56455282</h2>
-        <p>Après le paiement, entrez les informations ci-dessous.</p>
-      </div>
+  <div style="background:#222;padding:22px;border:1px solid #ffd600;border-radius:12px;margin-bottom:30px;">
 
-      <form id="deposit-form" style="margin-top:25px;">
-        <label>Montant à déposer (GDS)</label>
-        <input id="deposit-amount" type="number" min="1" required
-          placeholder="Exemple : 500"
-          style="width:100%;padding:14px;margin:10px 0 20px;">
+    <p style="margin-bottom:12px;">Nom du compte NatCash</p>
+    <h3 style="color:#ffd600;margin-bottom:25px;">UKNOWN</h3>
 
-        <label>Référence de transaction NatCash</label>
-        <input id="deposit-reference" type="text" required
-          placeholder="Entrez la référence"
-          style="width:100%;padding:14px;margin:10px 0 20px;">
+    <p style="margin-bottom:12px;">Numéro NatCash</p>
+    <h2 style="color:#ffd600;margin-bottom:20px;">56455282</h2>
 
-        <button type="submit"
-          style="width:100%;background:#ffd600;color:black;padding:16px;border:0;border-radius:10px;font-weight:bold;font-size:17px;">
-          ENVOYER MA DEMANDE
-        </button>
-      </form>
+    <button type="button"
+      onclick="navigator.clipboard.writeText('56455282')"
+      style="padding:12px 20px;background:#ffd600;color:black;border:0;border-radius:8px;font-weight:bold;">
+      COPIER LE NUMÉRO
+    </button>
+  </div>
 
-      <p id="deposit-message" style="margin-top:20px;"></p>
-    `;
+  <form id="deposit-form">
+
+    <label>UID DE TRANSACTION</label>
+
+    <input id="deposit-reference"
+      type="text"
+      required
+      placeholder="Entrez votre UID"
+      style="width:100%;padding:15px;margin:15px 0 25px;">
+
+    <button type="submit"
+      style="width:100%;background:#ffd600;color:black;padding:16px;border:0;border-radius:10px;font-weight:bold;">
+      VÉRIFIER
+    </button>
+
+  </form>
+
+  <p id="deposit-message" style="margin-top:25px;"></p>
+`;
 
     document.body.appendChild(page);
 
