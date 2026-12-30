@@ -408,5 +408,33 @@ async function nexoraLogout() {
   location.reload();
 }
 </script>
+<script>
+function openNexoraPage(page) {
+  const wallet = document.getElementById("wallet-page");
+
+  if (page === "wallet") {
+    document.querySelectorAll("body > *").forEach(element => {
+      if (element.id !== "wallet-page" && element.tagName !== "SCRIPT") {
+        element.style.display = "none";
+      }
+    });
+
+    wallet.style.display = "block";
+    window.scrollTo(0, 0);
+  }
+}
+
+function closeNexoraPage() {
+  document.getElementById("wallet-page").style.display = "none";
+
+  document.querySelectorAll("body > *").forEach(element => {
+    if (element.id !== "wallet-page") {
+      element.style.display = "";
+    }
+  });
+
+  window.scrollTo(0, 0);
+}
+</script>
 </body>
 </html>
