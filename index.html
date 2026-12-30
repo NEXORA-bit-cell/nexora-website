@@ -578,8 +578,9 @@ async function loadWalletHistory() {
   }
 
   if (!data || data.length === 0) {
-    history.textContent = "Aucune transaction pour le moment.";
-    return;
+  history.textContent = "Aucune transaction. Kont: " + user.id;
+  return;
+  }
   }
 
   history.innerHTML = "";
