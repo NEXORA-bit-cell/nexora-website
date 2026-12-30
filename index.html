@@ -574,8 +574,7 @@ async function loadWalletHistory() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    history.textContent = "Impossible de charger les demandes.";
-    return;
+   history.textContent = "Erreur : " + error.message;
   }
 
   if (!data || data.length === 0) {
