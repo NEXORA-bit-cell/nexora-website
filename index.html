@@ -852,8 +852,9 @@ async function verifyFreeFireUID() {
     resultBox.textContent =
       "Nom : " + data.nickname + " | Niveau : " + data.level;
 
-  } catch (error) {
-    resultBox.textContent = "Erreur de connexion. Réessayez.";
+  catch (error) {
+  console.error("Erreur UID :", error);
+  resultBox.textContent = "Erreur : " + error.message;
   }
 }
 </script>
