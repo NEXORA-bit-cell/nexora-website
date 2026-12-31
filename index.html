@@ -859,5 +859,141 @@ async function verifyFreeFireUID() {
 }
 </script>
 
+<style>
+#nexora-ai-btn {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:99999;
+  width:60px;
+  height:60px;
+  border:2px solid #ffd600;
+  border-radius:50%;
+  background:#111;
+  color:#ffd600;
+  font-size:30px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ffd600;
+}
+#nexora-ai-box {
+  display:none;
+  position:fixed;
+  right:15px;
+  bottom:90px;
+  width:300px;
+  max-width:calc(100vw - 30px);
+  height:400px;
+  background:#111;
+  color:white;
+  border:2px solid #ffd600;
+  border-radius:15px;
+  z-index:99999;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+}
+#nexora-ai-head {
+  background:#ffd600;
+  color:#111;
+  padding:13px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+}
+#nexora-ai-messages {
+  height:285px;
+  overflow-y:auto;
+  padding:10px;
+  font-size:14px;
+}
+#nexora-ai-input-area {
+  display:flex;
+  padding:8px;
+  gap:5px;
+}
+#nexora-ai-input {
+  min-width:0;
+  flex:1;
+  padding:10px;
+  border-radius:7px;
+  border:1px solid #ffd600;
+}
+#nexora-ai-send {
+  background:#ffd600;
+  border:0;
+  border-radius:7px;
+  padding:8px;
+  font-weight:bold;
+}
+</style>
+
+<button id="nexora-ai-btn" onclick="toggleNexoraAI()">🤖</button>
+
+<div id="nexora-ai-box">
+  <div id="nexora-ai-head">
+    <span>🤖 NEXORA AI</span>
+    <span onclick="toggleNexoraAI()" style="cursor:pointer">✖</span>
+  </div>
+
+  <div id="nexora-ai-messages">
+    <p>Bonjou! Mwen se NEXORA AI. Kijan mwen ka ede w?</p>
+  </div>
+
+  <div id="nexora-ai-input-area">
+    <input id="nexora-ai-input" placeholder="Ekri mesaj ou...">
+    <button id="nexora-ai-send" onclick="sendNexoraMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+function toggleNexoraAI() {
+  const box = document.getElementById("nexora-ai-box");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+async function sendNexoraMessage() {
+  const input = document.getElementById("nexora-ai-input");
+  const messages = document.getElementById("nexora-ai-messages");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  messages.innerHTML += "<p><b>Ou:</b> " +
+    message.replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c])) + "</p>";
+
+  input.value = "";
+  messages.innerHTML += "<p id='nexora-ai-loading'>NEXORA AI ap reponn...</p>";
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch(
+      "https://vqnbifsyxemwzsfncvmx.supabase.co/functions/v1/nexora-ai",
+      {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({message})
+      }
+    );
+
+    const data = await response.json();
+    document.getElementById("nexora-ai-loading")?.remove();
+
+    messages.innerHTML += "<p><b>NEXORA AI:</b> " +
+      (data.reply || data.error || "Mwen pa kapab reponn kounye a.")
+        .replace(/[&<>"']/g, c => ({
+          "&":"&amp;","<":"&lt;",">":"&gt;",
+          '"':"&quot;","'":"&#39;"
+        }[c])) + "</p>";
+
+  } catch (error) {
+    document.getElementById("nexora-ai-loading")?.remove();
+    messages.innerHTML += "<p>Pwoblèm koneksyon. Eseye ankò.</p>";
+  }
+
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
 </body>
 </html>
