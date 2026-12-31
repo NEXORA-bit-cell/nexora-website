@@ -832,27 +832,27 @@ async function verifyFreeFireUID() {
   resultBox.textContent = "Vérification en cours...";
 
   try {
-    const response = await fetch(
-      "https://vqnbifsyxemwzsfncvmx.supabase.co/functions/v1/verify-freefire-uid?uid=" + encodeURIComponent(uid),
-      {
-        method: "GET",
-        headers: {
-          "apikey": "sb_publishable_IEslhKbBPgghCUL5MxP-1A_zdS9ufa8"
-        }
+  const response = await fetch(
+    "https://vqnbifsyxemwzsfncvmx.supabase.co/functions/v1/verify-freefire-uid?uid=" + encodeURIComponent(uid),
+    {
+      method: "GET",
+      headers: {
+        "apikey": "sb_publishable_IEslhKbBPgghCUL5MxP-1A_zdS9ufa8"
       }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.nickname) {
-      resultBox.textContent = "UID INTROUVABLE";
-      return;
     }
+  );
 
-    resultBox.textContent =
-      "Nom : " + data.nickname + " | Niveau : " + data.level;
+  const data = await response.json();
 
-  catch (error) {
+  if (!response.ok || !data.nickname) {
+    resultBox.textContent = "UID INTROUVABLE";
+    return;
+  }
+
+  resultBox.textContent =
+    "Nom : " + data.nickname + " | Niveau : " + data.level;
+
+} catch (error) {
   console.error("Erreur UID :", error);
   resultBox.textContent = "Erreur : " + error.message;
   }
