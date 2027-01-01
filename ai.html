@@ -104,13 +104,14 @@ Bonjou! Byenveni sou NEXORA. Kijan mwen ka ede w?
 
 
 
+
 <script>
 const API_URL = "https://vqnbifsyxemwzsfncvmx.supabase.co/functions/v1/nexora-ai";
-
-const API_KEY = "sb_publishable_IEslhKbBPgghCUL5MxP-1A_zdS9ufa8";
+const API_KEY = "METE_KLE_PIBLIK_SUPABASE_OU_LA";
 
 const messages = document.getElementById("messages");
 const input = document.getElementById("message-input");
+const send = document.getElementById("send");
 
 function addMessage(sender, text, type) {
   const box = document.createElement("div");
@@ -130,18 +131,18 @@ function addMessage(sender, text, type) {
 }
 
 async function sendMessage() {
-  console.log("Bouton Voye aktive");
- const message = input.value.trim();
+  const message = input.value.trim();
+
   if (!message) return;
 
   addMessage("Vous", message, "user");
   input.value = "";
+  send.disabled = true;
 
   const loading = document.createElement("div");
   loading.className = "message ai";
   loading.textContent = "🤖 NEXORA AI ap ekri...";
   messages.appendChild(loading);
-  messages.scrollTop = messages.scrollHeight;
 
   try {
     const response = await fetch(API_URL, {
@@ -151,30 +152,42 @@ async function sendMessage() {
         "apikey": API_KEY,
         "Authorization": "Bearer " + API_KEY
       },
-      body: JSON.stringify({ message })
+      body: JSON.stringify({ message: message })
     });
 
     const data = await response.json();
     loading.remove();
 
     if (!response.ok) {
-      addMessage("🤖 NEXORA AI", data.error || "Gen yon pwoblèm teknik.", "ai");
-      return;
+      throw new Error(data.error || "Erè sèvè");
     }
 
-    addMessage("🤖 NEXORA AI", data.reply || "Mwen pa kapab reponn kounye a.", "ai");
+    addMessage(
+      "🤖 NEXORA AI",
+      data.reply || "Mwen pa kapab reponn kounye a.",
+      "ai"
+    );
 
   } catch (error) {
     loading.remove();
-    addMessage("🤖 ERÈ TEKNIK", error.message, "ai");
+    addMessage(
+      "🤖 NEXORA AI",
+      "Pwoblèm: " + error.message,
+      "ai"
+    );
+  } finally {
+    send.disabled = false;
+    input.focus();
   }
 }
 
+send.addEventListener("click", sendMessage);
+
 input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") sendMessage();
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 </script>
-
-
 </body>
 </html>
