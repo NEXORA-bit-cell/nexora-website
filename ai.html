@@ -103,10 +103,77 @@ Bonjou! Byenveni sou NEXORA. Kijan mwen ka ede w?
 </div>
 
 
+
 <script>
-function sendMessage() {
-  alert("NEXORA AI ap fonksyone!");
+const API_URL = "https://vqnbifsyxemwzsfncvmx.supabase.co/functions/v1/nexora-ai";
+
+const API_KEY = "METE MENM PUBLISHABLE KEY OU TE GENYEN AN LA";
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("message-input");
+
+function addMessage(sender, text, type) {
+  const box = document.createElement("div");
+  box.className = "message " + type;
+
+  const name = document.createElement("span");
+  name.className = "sender";
+  name.textContent = sender;
+
+  const content = document.createElement("div");
+  content.textContent = text;
+
+  box.appendChild(name);
+  box.appendChild(content);
+  messages.appendChild(box);
+  messages.scrollTop = messages.scrollHeight;
 }
+
+async function sendMessage() {
+  const message = input.value.trim();
+  if (!message) return;
+
+  addMessage("Vous", message, "user");
+  input.value = "";
+
+  const loading = document.createElement("div");
+  loading.className = "message ai";
+  loading.textContent = "🤖 NEXORA AI ap ekri...";
+  messages.appendChild(loading);
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": API_KEY,
+        "Authorization": "Bearer " + API_KEY
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+    loading.remove();
+
+    if (!response.ok) {
+      addMessage("🤖 NEXORA AI", data.error || "Gen yon pwoblèm teknik.", "ai");
+      return;
+    }
+
+    addMessage("🤖 NEXORA AI", data.reply || "Mwen pa kapab reponn kounye a.", "ai");
+
+  } catch (error) {
+    loading.remove();
+    addMessage("🤖 ERÈ TEKNIK", error.message, "ai");
+  }
+}
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
 </script>
+
+
 </body>
 </html>
