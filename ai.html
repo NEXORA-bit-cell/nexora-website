@@ -134,7 +134,8 @@ function addMessage(sender, text, type) {
 }
 
 async function sendMessage() {
-  const message = input.value.trim();
+  console.log("Bouton Voye aktive");
+ const message = input.value.trim();
   if (!message) return;
 
   addMessage("Vous", message, "user");
