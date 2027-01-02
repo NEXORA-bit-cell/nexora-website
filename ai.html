@@ -80,6 +80,44 @@ header{
  font-weight:bold;
  font-size:18px;
 }
+#faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 12px;
+  margin: 15px 0;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 14px;
+}
+
+#faq-section .faq-title {
+  color: #ffd900;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+#faq-section button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px;
+  background: #1b1b1b;
+  color: #fff;
+  border: 1px solid #ffd900;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+#faq-section button:active {
+  background: #ffd900;
+  color: #000;
+}
 </style>
 </head>
 
@@ -96,7 +134,19 @@ NEXORA AI
 Bonjou! Byenveni sou NEXORA. Kijan mwen ka ede w?
 </div>
 </div>
+<div id="faq-section">
+  <p class="faq-title">KESYON KI PI SOUVAN POZE</p>
 
+  <button type="button" onclick="askFAQ(0)">Aprann depoze kòb sou pòtfèy ou</button>
+
+  <button type="button" onclick="askFAQ(1)">Itilize pòtfèy ou pou achte dyaman</button>
+
+  <button type="button" onclick="askFAQ(2)">Rezoud pwoblèm tranzaksyon</button>
+
+  <button type="button" onclick="askFAQ(3)">Swiv kòmann mwen</button>
+
+  <button type="button" onclick="askFAQ(4)">Pwoblèm kont ak koneksyon</button>
+</div>
 <div id="input-area">
 <input id="message-input" placeholder="Écrivez votre message...">
 <button id="send" onclick="sendMessage()">➤</button>
@@ -130,7 +180,64 @@ function addMessage(sender, text, type) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-async function sendMessage() {
+
+const faqAnswers = [
+  {
+    question: "Aprann depoze kòb sou pòtfèy ou",
+    answer: "Pou depoze kòb sou pòtfèy NEXORA ou:\n\n1. Konekte sou kont ou.\n2. Louvri meni an epi antre nan Pòtfèy.\n3. Peze Depoze de l'argent.\n4. Chwazi NatCash.\n5. Swiv enfòmasyon peman ki parèt yo.\n6. Antre referans tranzaksyon NatCash ou ki gen 14 chif.\n7. Peze Verifye.\n\nDepo a ap rete an atant jiskaske administratè a verifye peman an."
+  },
+  {
+    question: "Itilize pòtfèy ou pou achte dyaman",
+    answer: "Pou achte dyaman avèk kòb ki nan pòtfèy ou:\n\n1. Konekte sou kont NEXORA ou.\n2. Verifye si ou gen ase kòb nan pòtfèy la.\n3. Antre UID Free Fire ou.\n4. Chwazi pakè dyaman ou vle a.\n5. Kontinye epi swiv etap peman yo.\n\nSi balans ou pa ase, ou dwe depoze kòb anvan."
+  },
+  {
+    question: "Rezoud pwoblèm tranzaksyon",
+    answer: "Si ou gen pwoblèm ak yon tranzaksyon:\n\n1. Verifye si referans tranzaksyon an gen 14 chif.\n2. Verifye si ou antre bon referans lan.\n3. Gade estati tranzaksyon an nan istwa pòtfèy ou.\n4. Si li toujou an atant, tann administratè a verifye peman an.\n\nPa voye menm depo a plizyè fwa. Kontakte administratè NEXORA si pwoblèm nan kontinye."
+  },
+  {
+    question: "Swiv kòmand mwen",
+    answer: "Pou swiv kòmann ou:\n\n1. Konekte sou kont NEXORA ou.\n2. Louvri meni twa pwen an.\n3. Antre nan Commandes.\n4. Chèche kòmann ou a.\n5. Gade estati li.\n\nSi ou pa jwenn kòmann ou, kontakte administratè NEXORA."
+  },
+  {
+    question: "Pwoblèm kont ak koneksyon",
+    answer: "Si ou gen pwoblèm pou antre sou kont ou:\n\n1. Verifye koneksyon entènèt ou.\n2. Verifye si ou itilize bon kont Google la.\n3. Eseye rafrechi paj NEXORA a.\n4. Si pwoblèm nan kontinye, kontakte administratè NEXORA.\n\nPa pataje modpas ou ak pèsonn."
+  }
+];
+
+function askFAQ(index) {
+  const item = faqAnswers[index];
+  if (!item) return;
+
+  addMessage("Vous", item.question, "user");
+  addMessage("🤖 NEXORA AI", item.answer, "ai");
+}
+
+function sendMessage() {
+  const message = input.value.trim();
+  if (!message) return;
+
+  addMessage("Vous", message, "user");
+  input.value = "";
+
+  const text = message.toLowerCase();
+
+  let answer = "Mwen poko gen repons pou kesyon sa a. Tanpri chwazi youn nan kesyon ki parèt sou ekran an pou mwen ka ede w.";
+
+  if (text.includes("depo") || text.includes("natcash")) {
+    answer = faqAnswers[0].answer;
+  } else if (text.includes("dyaman") || text.includes("top up") || text.includes("topup") || text.includes("achte")) {
+    answer = faqAnswers[1].answer;
+  } else if (text.includes("tranzaksyon") || text.includes("peman") || text.includes("referans")) {
+    answer = faqAnswers[2].answer;
+  } else if (text.includes("kòmann") || text.includes("commande") || text.includes("lòd")) {
+    answer = faqAnswers[3].answer;
+  } else if (text.includes("kont") || text.includes("koneksyon") || text.includes("google")) {
+    answer = faqAnswers[4].answer;
+  }
+
+  addMessage("🤖 NEXORA AI", answer, "ai");
+}
+
   const message = input.value.trim();
 
   if (!message) return;
