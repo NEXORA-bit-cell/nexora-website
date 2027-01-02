@@ -154,7 +154,7 @@ async function sendMessage() {
       },
       body: JSON.stringify({ message: message })
     });
-
+console.log("NEXORA RESPONSE:", response.status);
     const data = await response.json();
     loading.remove();
 
