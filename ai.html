@@ -198,7 +198,34 @@ h2 {
 <script>
 const messages = document.getElementById("messages");
 const input = document.getElementById("message-input");
-
+const siteKnowledge = [
+  {
+    keywords: ["google", "konekte", "login", "connexion", "kont mwen"],
+    answer: "Pou antre sou NEXORA, itilize bouton koneksyon Google la. Apre koneksyon an, ou kapab jwenn aksè ak sèvis kont ou."
+  },
+  {
+    keywords: ["pòtfèy", "wallet", "balans", "solde", "gade kòb"],
+    answer: "Pòtfèy NEXORA pèmèt ou wè balans ou an GDS, depoze kòb epi itilize balans ou pou achte dyaman."
+  },
+  {
+    keywords: ["depo", "natcash", "mete kòb", "ajoute kòb", "deposer"],
+    answer: "Pou depoze kòb, antre nan Pòtfèy, peze Depoze de l'argent, chwazi NatCash epi antre referans tranzaksyon 14 chif la. Depo a ap tann verifikasyon administratè a."
+  {
+    keywords: ["achte", "dyaman", "diamant", "top up", "pakè"],
+    answer: "Pou achte dyaman, konekte sou kont ou, antre UID Free Fire ou, chwazi pakè a epi kontinye pou chwazi metòd peman an."
+  },
+  {
+    keywords: ["kòmann", "commande", "order", "swiv kòmann"],
+    answer: "Pou swiv kòmann ou, ouvri meni twa pwen an epi antre nan Commandes. La ou kapab verifye estati kòmann ou."
+  },
+  {
+    keywords: ["tranzaksyon", "referans", "peman", "paiement"],
+    answer: "Verifye referans tranzaksyon ou a epi gade estati li nan istwa pòtfèy ou. Si li toujou an atant, administratè a poko valide li."
+  {
+    keywords: ["sekirite", "modpas", "password", "done prive"],
+    answer: "Pou pwoteje kont ou, pa pataje modpas ou ni enfòmasyon koneksyon ou ak pèsonn. NEXORA pa mande ou bay modpas Google ou nan chat la."
+  }
+];
 const faqAnswers = [
 {
 question: "Aprann depoze kòb sou pòtfèy ou",
@@ -254,58 +281,23 @@ function sendMessage() {
   addMessage("Vous", message, "user");
   input.value = "";
 
-  const text = message.toLowerCase();
+  const text = message.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-  let answer = "Mwen poko konprann kesyon sa a. Tanpri eseye poze kesyon an yon lòt jan oswa chwazi youn nan 5 kesyon ki anlè yo.";
+  const match = siteKnowledge.find(item =>
+    item.keywords.some(keyword =>
+      text.includes(
+        keyword.toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+      )
+    )
+  );
 
-  if (
-    text.includes("depo") ||
-    text.includes("natcash") ||
-    text.includes("mete kòb") ||
-    text.includes("ajoute kòb") ||
-    text.includes("deposer") ||
-    text.includes("dépôt")
-  ) {
-    answer = faqAnswers[0].answer;
-
-  } else if (
-    text.includes("dyaman") ||
-    text.includes("diamant") ||
-    text.includes("top up") ||
-    text.includes("topup") ||
-    text.includes("achte") ||
-    text.includes("acheter") ||
-    text.includes("pòtfèy")
-  ) {
-    answer = faqAnswers[1].answer;
-
-  } else if (
-    text.includes("tranzaksyon") ||
-    text.includes("transaction") ||
-    text.includes("peman") ||
-    text.includes("paiement") ||
-    text.includes("referans")
-  ) {
-    answer = faqAnswers[2].answer;
-
-  } else if (
-    text.includes("kòmann") ||
-    text.includes("commande") ||
-    text.includes("lòd") ||
-    text.includes("order")
-  ) {
-    answer = faqAnswers[3].answer;
-
-  } else if (
-    text.includes("kont") ||
-    text.includes("koneksyon") ||
-    text.includes("connexion") ||
-    text.includes("google") ||
-    text.includes("login") ||
-    text.includes("connecter")
-  ) {
-    answer = faqAnswers[4].answer;
-  }
+  const answer = match
+    ? match.answer
+    : "Mwen poko jwenn enfòmasyon ki koresponn ak kesyon sa a. Tanpri eseye poze kesyon an yon lòt jan oswa chwazi youn nan kesyon ki anlè yo.";
 
   addMessage("🤖 NEXORA AI", answer, "ai");
 }
