@@ -80,26 +80,39 @@ h2 {
   background: #151515;
   border: 1px solid #333;
   border-radius: 12px;
-  padding: 12px;
-  min-height: 180px;
-  max-height: 350px;
+  padding: 16px;
+  min-height: 250px;
+  max-height: 420px;
   overflow-y: auto;
 }
 
 .message {
-  padding: 16px;
-  border-radius: 12px;
-  margin-bottom: 22px;
+  display: block;
+  width: fit-content;
+  max-width: 82%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  margin-bottom: 18px;
   white-space: pre-wrap;
-  line-height: 1.7;
+  line-height: 1.6;
   overflow-wrap: anywhere;
   font-size: 15px;
 }
 
-#messages {
-  padding: 18px;
-  min-height: 280px;
-  max-height: 500px;
+.message.user {
+  margin-left: auto;
+  margin-right: 0;
+  background: #252525;
+  border-bottom-right-radius: 4px;
+  text-align: left;
+}
+
+.message.ai {
+  margin-right: auto;
+  margin-left: 0;
+  background: #202000;
+  border: 1px solid #665d00;
+  border-bottom-left-radius: 4px;
 }
 
 .user {
@@ -243,17 +256,54 @@ function sendMessage() {
 
   const text = message.toLowerCase();
 
-  let answer = "Mwen poko gen repons pou kesyon sa a. Tanpri chwazi youn nan kesyon ki parèt sou ekran an pou mwen ka ede w.";
+  let answer = "Mwen poko konprann kesyon sa a. Tanpri eseye poze kesyon an yon lòt jan oswa chwazi youn nan 5 kesyon ki anlè yo.";
 
-  if (text.includes("depo") || text.includes("natcash")) {
+  if (
+    text.includes("depo") ||
+    text.includes("natcash") ||
+    text.includes("mete kòb") ||
+    text.includes("ajoute kòb") ||
+    text.includes("deposer") ||
+    text.includes("dépôt")
+  ) {
     answer = faqAnswers[0].answer;
-  } else if (text.includes("dyaman") || text.includes("top up") || text.includes("topup") || text.includes("achte")) {
+
+  } else if (
+    text.includes("dyaman") ||
+    text.includes("diamant") ||
+    text.includes("top up") ||
+    text.includes("topup") ||
+    text.includes("achte") ||
+    text.includes("acheter") ||
+    text.includes("pòtfèy")
+  ) {
     answer = faqAnswers[1].answer;
-  } else if (text.includes("tranzaksyon") || text.includes("peman") || text.includes("referans")) {
+
+  } else if (
+    text.includes("tranzaksyon") ||
+    text.includes("transaction") ||
+    text.includes("peman") ||
+    text.includes("paiement") ||
+    text.includes("referans")
+  ) {
     answer = faqAnswers[2].answer;
-  } else if (text.includes("kòmann") || text.includes("commande") || text.includes("lòd")) {
+
+  } else if (
+    text.includes("kòmann") ||
+    text.includes("commande") ||
+    text.includes("lòd") ||
+    text.includes("order")
+  ) {
     answer = faqAnswers[3].answer;
-  } else if (text.includes("kont") || text.includes("koneksyon") || text.includes("google")) {
+
+  } else if (
+    text.includes("kont") ||
+    text.includes("koneksyon") ||
+    text.includes("connexion") ||
+    text.includes("google") ||
+    text.includes("login") ||
+    text.includes("connecter")
+  ) {
     answer = faqAnswers[4].answer;
   }
 
