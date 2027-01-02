@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA AI</title>
+<title>NEXORA AI | Asistans Kliyan</title>
 
 <style>
 * {
@@ -23,113 +24,113 @@ header {
   padding: 15px 5px;
 }
 
-.robot {
-  font-size: 48px;
-}
-
-h1 {
-  color: #ffe600;
-  font-size: 27px;
-  margin: 8px 0;
-}
-
-header p {
-  color: #ccc;
-  font-size: 14px;
-}
-
 #back-button {
   display: block;
   width: fit-content;
   color: #ffe600;
-  border: 1px solid #ffe600;
-  padding: 10px 18px;
-  border-radius: 9px;
   text-decoration: none;
-  font-weight: bold;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #ffe600;
-  font-size: 17px;
-  margin-top: 20px;
-}
-
-#faq-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-#faq-section button {
-  width: 100%;
-  min-height: 58px;
-  padding: 14px;
-  background: #1b1b1b;
-  color: white;
   border: 1px solid #ffe600;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin: 0 0 18px 0;
   text-align: left;
 }
 
+.robot {
+  font-size: 43px;
+}
+
+header h1 {
+  color: #ffe600;
+  margin: 7px;
+  font-size: 27px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.status {
+  color: #71e879;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.section-title {
+  color: #ffe600;
+  margin: 20px 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#faq-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#faq-buttons button {
+  width: 100%;
+  background: #191919;
+  color: #ffe600;
+  border: 1px solid #655b00;
+  padding: 13px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#faq-buttons button:active {
+  background: #393300;
+}
+
 #messages {
-  margin-top: 20px;
-  background: #151515;
+  background: #111;
   border: 1px solid #333;
-  border-radius: 12px;
-  padding: 16px;
-  min-height: 250px;
-  max-height: 420px;
+  border-radius: 13px;
+  padding: 14px;
+  height: 380px;
   overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
 .message {
   display: block;
   width: fit-content;
-  max-width: 82%;
+  max-width: 85%;
   padding: 12px 14px;
-  border-radius: 16px;
-  margin-bottom: 18px;
+  border-radius: 15px;
+  margin-bottom: 16px;
   white-space: pre-wrap;
-  line-height: 1.6;
   overflow-wrap: anywhere;
-  font-size: 15px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.sender {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #ffe600;
 }
 
 .message.user {
   margin-left: auto;
   margin-right: 0;
-  background: #252525;
-  border-bottom-right-radius: 4px;
-  text-align: left;
+  background: #292929;
+  border-bottom-right-radius: 3px;
 }
 
 .message.ai {
   margin-right: auto;
   margin-left: 0;
   background: #202000;
-  border: 1px solid #665d00;
-  border-bottom-left-radius: 4px;
-}
-
-.user {
-  background: #292929;
-  text-align: right;
-}
-
-.ai {
-  background: #202000;
-  border: 1px solid #665d00;
-}
-
-.sender {
-  display: block;
-  color: #ffe600;
-  font-weight: bold;
-  margin-bottom: 6px;
+  border: 1px solid #625900;
+  border-bottom-left-radius: 3px;
 }
 
 #chat-form {
@@ -141,124 +142,168 @@ h2 {
 #message-input {
   flex: 1;
   min-width: 0;
-  padding: 14px;
-  background: #1b1b1b;
+  background: #191919;
   color: white;
-  border: 1px solid #ffe600;
+  border: 1px solid #555;
   border-radius: 10px;
-  font-size: 15px;
+  padding: 13px;
+  font-size: 14px;
+  outline: none;
 }
 
-#send {
-  padding: 12px 16px;
+#message-input:focus {
+  border-color: #ffe600;
+}
+
+#send-button {
   background: #ffe600;
   color: black;
   border: none;
   border-radius: 10px;
+  padding: 0 17px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin: 20px 0 10px;
 }
 </style>
 </head>
 
 <body>
 
+<header>
 <a href="index.html" id="back-button">← RETOUR</a>
 
-<header>
-  <div class="robot">🤖</div>
-  <h1>NEXORA AI</h1>
-  <p>Asistan NEXORA disponib pou ede ou.</p>
+<div class="robot">🤖</div>
+<h1>NEXORA AI</h1>
+<p>Asistan ofisyèl sèvis kliyan NEXORA</p>
+<div class="status">● Disponib pou ede ou</div>
 </header>
 
-<h2>CHWAZI YON KESYON</h2>
+<div class="section-title">KESYON RAPID</div>
 
-<div id="faq-section">
-  <button onclick="askFAQ(0)">DEPOZE KÒB SOU PÒTFÈY</button>
-  <button onclick="askFAQ(1)">ACHTE DYAMAN AK PÒTFÈY</button>
-  <button onclick="askFAQ(2)">PWOBLÈM TRANZAKSYON</button>
-  <button onclick="askFAQ(3)">SWIV KÒMANN MWEN</button>
-  <button onclick="askFAQ(4)">PWOBLÈM KONT AK KONEKSYON</button>
+<div id="faq-buttons">
+<button type="button" onclick="askFAQ(0)">💰 DEPOZE KÒB SOU PÒTFÈY</button>
+<button type="button" onclick="askFAQ(1)">💎 ACHTE DYAMAN AK PÒTFÈY</button>
+<button type="button" onclick="askFAQ(2)">⚠️ PWOBLÈM TRANZAKSYON</button>
+<button type="button" onclick="askFAQ(3)">📦 SWIV KÒMANN MWEN</button>
+<button type="button" onclick="askFAQ(4)">🔐 PWOBLÈM KONT AK KONEKSYON</button>
 </div>
 
-<h2>DISKITE AK NEXORA AI</h2>
+<div class="section-title">KONVÈSASYON AVÈK NEXORA AI</div>
 
-<div id="messages">
-  <div class="message ai">
-    <span class="sender">🤖 NEXORA AI</span>
-    Bonjou! Byenveni sou NEXORA. Kijan mwen ka ede w?
-  </div>
+<div id="messages" aria-live="polite">
+<div class="message ai">
+<span class="sender">🤖 NEXORA AI</span>
+Bonjou! Byenveni sou NEXORA. 😊
+
+Mwen se asistan sèvis kliyan NEXORA. Mwen la pou ede ou konprann kijan sit la fonksyone.
+
+Ou kapab chwazi youn nan kesyon anlè yo oswa ekri kesyon ou dirèkteman.
+</div>
 </div>
 
 <form id="chat-form">
-  <input id="message-input" type="text"
-    placeholder="Ekri kesyon ou la..." autocomplete="off">
-  <button id="send" type="submit">VOYE</button>
+<input
+id="message-input"
+type="text"
+placeholder="Ekri kesyon ou la..."
+autocomplete="off"
+required
+>
+<button id="send-button" type="submit">VOYE</button>
 </form>
+
+<footer>
+NEXORA AI · Asistans kliyan
+</footer>
 
 <script>
 const messages = document.getElementById("messages");
 const input = document.getElementById("message-input");
-const siteKnowledge = [
-  {
-    keywords: ["google", "konekte", "login", "connexion", "kont mwen"],
-    answer: "Pou antre sou NEXORA, itilize bouton koneksyon Google la. Apre koneksyon an, ou kapab jwenn aksè ak sèvis kont ou."
-  },
-  {
-    keywords: ["pòtfèy", "wallet", "balans", "solde", "gade kòb"],
-    answer: "Pòtfèy NEXORA pèmèt ou wè balans ou an GDS, depoze kòb epi itilize balans ou pou achte dyaman."
-  },
-  {
-    keywords: ["depo", "natcash", "mete kòb", "ajoute kòb", "deposer"],
-    answer: "Pou depoze kòb, antre nan Pòtfèy, peze Depoze de l'argent, chwazi NatCash epi antre referans tranzaksyon 14 chif la. Depo a ap tann verifikasyon administratè a."
-  {
-    keywords: ["achte", "dyaman", "diamant", "top up", "pakè"],
-    answer: "Pou achte dyaman, konekte sou kont ou, antre UID Free Fire ou, chwazi pakè a epi kontinye pou chwazi metòd peman an."
-  },
-  {
-    keywords: [
-  "kòmann",
-  "commande",
-  "order",
-  "swiv kòmann",
-  "verifye kòmann",
-  "kontwole kòmann",
-  "kote kòmann mwen",
-  "ki kote kòmann mwen",
-  "estati kòmann",
-  "gade kòmann",
-  "suivre commande",
-  "verifier commande"
-],
-  {
-    keywords: ["tranzaksyon", "referans", "peman", "paiement"],
-    answer: "Verifye referans tranzaksyon ou a epi gade estati li nan istwa pòtfèy ou. Si li toujou an atant, administratè a poko valide li."
-  {
-    keywords: ["sekirite", "modpas", "password", "done prive"],
-    answer: "Pou pwoteje kont ou, pa pataje modpas ou ni enfòmasyon koneksyon ou ak pèsonn. NEXORA pa mande ou bay modpas Google ou nan chat la."
-  }
-];
+
 const faqAnswers = [
 {
-question: "Aprann depoze kòb sou pòtfèy ou",
-answer: "Pou depoze kòb sou pòtfèy NEXORA ou:\n\n1. Konekte sou kont ou.\n2. Louvri meni an epi antre nan Pòtfèy.\n3. Peze Depoze de l'argent.\n4. Chwazi NatCash.\n5. Swiv enfòmasyon peman ki parèt yo.\n6. Antre referans tranzaksyon NatCash ou ki gen 14 chif.\n7. Peze Verifye.\n\nDepo a ap rete an atant jiskaske administratè a verifye peman an."
+question: "Kijan mwen ka depoze kòb sou pòtfèy mwen?",
+answer: `Pou depoze kòb sou pòtfèy NEXORA ou:
+
+1. Konekte sou kont ou.
+2. Louvri meni twa pwen an.
+3. Antre nan Pòtfèy.
+4. Peze Depoze de l'argent.
+5. Chwazi NatCash.
+6. Gade enfòmasyon peman yo.
+7. Antre referans tranzaksyon NatCash ou ki gen 14 chif.
+8. Peze Verifye.
+
+Depo a ap rete an atant pandan administratè a ap verifye peman an.`
 },
 {
-question: "Itilize pòtfèy ou pou achte dyaman",
-answer: "Pou achte dyaman avèk kòb ki nan pòtfèy ou:\n\n1. Konekte sou kont NEXORA ou.\n2. Verifye si ou gen ase kòb nan pòtfèy la.\n3. Antre UID Free Fire ou.\n4. Chwazi pakè dyaman ou vle a.\n5. Kontinye epi swiv etap peman yo.\n\nSi balans ou pa ase, ou dwe depoze kòb anvan."
+question: "Kijan mwen ka achte dyaman?",
+answer: `Pou achte dyaman sou NEXORA:
+
+1. Konekte sou kont ou.
+2. Antre UID Free Fire ou.
+3. Chwazi pakè dyaman ou vle a.
+4. Peze Kontinye.
+5. Chwazi metòd peman ou.
+
+Ou kapab itilize kòb ki nan pòtfèy ou si balans lan ase. Si balans ou pa ase, ou dwe depoze kòb anvan.`
 },
 {
-question: "Rezoud pwoblèm tranzaksyon",
-answer: "Si ou gen pwoblèm ak yon tranzaksyon:\n\n1. Verifye si referans tranzaksyon an gen 14 chif.\n2. Verifye si ou antre bon referans lan.\n3. Gade estati tranzaksyon an nan istwa pòtfèy ou.\n4. Si li toujou an atant, tann administratè a verifye peman an.\n\nPa voye menm depo a plizyè fwa. Kontakte administratè NEXORA si pwoblèm nan kontinye."
+question: "Mwen gen yon pwoblèm ak tranzaksyon mwen.",
+answer: `Si ou gen pwoblèm ak tranzaksyon ou:
+
+1. Verifye si referans lan gen 14 chif.
+2. Verifye si ou antre bon referans lan.
+3. Louvri Pòtfèy ou.
+4. Gade istwa tranzaksyon ou.
+5. Verifye estati tranzaksyon an.
+
+Si li toujou make En attente, sa vle di administratè a poko valide depo a.
+
+Pa voye menm depo a plizyè fwa.`
 },
 {
-question: "Swiv kòmand mwen",
-answer: "Pou swiv kòmann ou:\n\n1. Konekte sou kont NEXORA ou.\n2. Louvri meni twa pwen an.\n3. Antre nan Commandes.\n4. Chèche kòmann ou a.\n5. Gade estati li.\n\nSi ou pa jwenn kòmann ou, kontakte administratè NEXORA."
+question: "Kijan mwen ka verifye kòmann mwen?",
+answer: `Pou swiv oswa verifye kòmann ou:
+
+1. Konekte sou kont NEXORA ou.
+2. Louvri meni twa pwen an.
+3. Antre nan Commandes.
+4. Chèche kòmann ou.
+5. Gade estati kòmann nan.
+
+Si ou pa jwenn kòmann ou, kontakte administratè NEXORA pou jwenn asistans.`
 },
 {
-question: "Pwoblèm kont ak koneksyon",
-answer: "Si ou gen pwoblèm pou antre sou kont ou:\n\n1. Verifye koneksyon entènèt ou.\n2. Verifye si ou itilize bon kont Google la.\n3. Eseye rafrechi paj NEXORA a.\n4. Si pwoblèm nan kontinye, kontakte administratè NEXORA.\n\nPa pataje modpas ou ak pèsonn."
+question: "Mwen gen pwoblèm ak kont mwen.",
+answer: `Si ou gen pwoblèm pou konekte:
+
+1. Verifye koneksyon entènèt ou.
+2. Verifye si ou itilize bon kont Google la.
+3. Eseye rafrechi paj la.
+4. Eseye konekte ankò.
+
+Pa pataje modpas Google ou ak pèsonn.
+
+Si pwoblèm nan kontinye, kontakte administratè NEXORA.`
 }
 ];
+
+function normalize(value) {
+  return value.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function addMessage(sender, text, type) {
   const box = document.createElement("div");
@@ -274,49 +319,159 @@ function addMessage(sender, text, type) {
   box.appendChild(name);
   box.appendChild(content);
   messages.appendChild(box);
+
   messages.scrollTop = messages.scrollHeight;
 }
 
 function askFAQ(index) {
   const item = faqAnswers[index];
+
   if (!item) return;
 
   addMessage("Vous", item.question, "user");
   addMessage("🤖 NEXORA AI", item.answer, "ai");
 }
 
+const knowledge = [
+{
+keywords: [
+"bonjou", "bonswa", "bongou", "salut", "hello",
+"hi", "hey", "good morning", "good evening",
+"bonjour", "coucou"
+],
+answer: "Bonjou! 😊 Byenveni sou NEXORA. Kijan mwen kapab ede ou jodi a? Ou kapab mande m enfòmasyon sou depo, dyaman, kòmann oswa kont ou."
+},
+{
+keywords: [
+"depo", "depoze", "deposer", "depot", "natcash",
+"mete kob", "ajoute kob", "voye kob",
+"depose argent", "deposer argent", "ranpli potfey"
+],
+answer: faqAnswers[0].answer
+},
+{
+keywords: [
+"potfey", "wallet", "balance", "balans",
+"solde", "kob mwen", "gade kob", "konbyen kob"
+],
+answer: "Pòtfèy NEXORA pèmèt ou wè balans ou an GDS, depoze kòb epi itilize balans ou pou achte dyaman. Pou wè li, konekte sou kont ou epi antre nan meni Pòtfèy la."
+},
+{
+keywords: [
+"dyaman", "diamant", "diamond", "diamonds",
+"achte", "acheter", "top up", "topup",
+"pakè", "package", "pake"
+],
+answer: faqAnswers[1].answer
+},
+{
+keywords: [
+"kòmann", "komann", "commande", "commandes",
+"order", "orders", "suivre commande",
+"verifye komann", "verifye kòmann",
+"kote komann", "kote kòmann",
+"estati komann", "estati kòmann",
+"gade komann", "swiv komann",
+"swiv kòmann", "kontwole komann",
+"ki kote kòmann mwen", "ki kote komann mwen",
+"komann mwen", "kòmann mwen"
+],
+answer: faqAnswers[3].answer
+},
+{
+keywords: [
+"tranzaksyon", "transaction", "transactions",
+"referans", "reference", "peman", "paiement",
+"an atant", "pending", "refize", "valide",
+"verifye peman", "pwoblem peman"
+],
+answer: faqAnswers[2].answer
+},
+{
+keywords: [
+"kont", "account", "google", "login",
+"konekte", "koneksyon", "connexion",
+"connecter", "deconnecte", "modpas",
+"password", "antre sou sit"
+],
+answer: faqAnswers[4].answer
+},
+{
+keywords: [
+"uid", "id free fire", "id mwen",
+"non jwe", "player"
+],
+answer: "UID se nimewo idantifikasyon kont Free Fire ou. Antre UID ou nan espas ki sou paj prensipal NEXORA a, epi peze Verifye pou eseye jwenn enfòmasyon jwè a."
+},
+{
+keywords: [
+"sekirite", "modpas", "password",
+"done prive", "enfomasyon prive"
+],
+answer: "Pou pwoteje kont ou, pa pataje modpas Google ou oswa enfòmasyon koneksyon ou ak pèsonn. NEXORA AI pa bezwen modpas ou pou ede ou."
+},
+{
+keywords: [
+"mesi", "thanks", "thank you",
+"merci", "mwen konprann", "ok", "dako"
+],
+answer: "Se plezi mwen! 😊 Si ou bezwen plis èd sou NEXORA, ou kapab poze m yon lòt kesyon."
+},
+{
+keywords: [
+"orevwa", "bye", "goodbye", "a plus",
+"nap pale", "na we", "au revoir"
+],
+answer: "Dakò! Mèsi paske ou itilize NEXORA. Pase yon bon jounen! 😊"
+}
+];
+
+function getAnswer(message) {
+  const text = normalize(message);
+
+  if (!text) {
+    return "Tanpri ekri yon kesyon pou mwen ka ede ou.";
+  }
+
+  for (const item of knowledge) {
+    for (const keyword of item.keywords) {
+      if (text.includes(normalize(keyword))) {
+        return item.answer;
+      }
+    }
+  }
+
+  if (
+    text.includes("ki jan") ||
+    text.includes("kijan") ||
+    text.includes("comment") ||
+    text.includes("how") ||
+    text.includes("poukisa") ||
+    text.includes("pourquoi")
+  ) {
+    return "Mwen vle ede ou. 😊 Tanpri presize si kesyon ou a konsène pòtfèy, depo NatCash, achte dyaman, UID Free Fire, kòmann oswa kont NEXORA ou.";
+  }
+
+  return "Mwen poko jwenn yon repons presi pou kesyon sa a. Tanpri esplike m pwoblèm ou an yon lòt jan oswa chwazi youn nan 5 kesyon rapid ki anlè yo. 😊";
+}
+
 function sendMessage() {
   const message = input.value.trim();
+
   if (!message) return;
 
   addMessage("Vous", message, "user");
   input.value = "";
 
-  const text = message.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-  const match = siteKnowledge.find(item =>
-    item.keywords.some(keyword =>
-      text.includes(
-        keyword.toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-      )
-    )
-  );
-
-  const answer = match
-    ? match.answer
-    : "Mwen poko jwenn enfòmasyon ki koresponn ak kesyon sa a. Tanpri eseye poze kesyon an yon lòt jan oswa chwazi youn nan kesyon ki anlè yo.";
-
+  const answer = getAnswer(message);
   addMessage("🤖 NEXORA AI", answer, "ai");
 }
 
-document.getElementById("chat-form").addEventListener("submit", function(event) {
-  event.preventDefault();
-  sendMessage();
-});
+document.getElementById("chat-form")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendMessage();
+  });
 </script>
 
 </body>
